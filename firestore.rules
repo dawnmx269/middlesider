@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 모든 사용자가 읽고 쓸 수 있도록 공개 접근 허용
+    // 테스트 결과 컬렉션 - 읽기/쓰기 모두 허용
+    match /testResults/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // 통계 문서 - 읽기/쓰기 모두 허용
+    match /statistics/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // 참여자 수 통계 - 읽기/쓰기 모두 허용
+    match /stats/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // artifacts 경로 (App.jsx에서 사용하는 경로) - 읽기/쓰기 모두 허용
+    match /artifacts/{appId}/{document=**} {
+      allow read, write: if true;
+    }
+    
+    // 기타 모든 문서에 대한 접근 거부 (보안을 위해)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
