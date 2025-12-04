@@ -12,25 +12,25 @@ const CircleDiagram = ({ results = [] }) => {
   const svgHeight = 900
   
   // 각 구역의 X 범위 (이미지 너비 기준 퍼센트)
-  // 겹치는 구역: 미들(20%-80%), 인사이더(0%-40%), 아웃사이더(60%-100%)
+  // 겹치는 구역: 미들(5%-95%), 인사이더(0%-30%), 아웃사이더(70%-100%)
   const insiderZone = {
-    minX: imageWidth * 0.0,    // 0%
-    maxX: imageWidth * 0.4,    // 40%
-    centerX: imageWidth * 0.2, // 중심 (20%)
+    minX: imageWidth * -0.4,    // 0%
+    maxX: imageWidth * 0.3,    // 30%
+    centerX: imageWidth * -0.1, // 중심 (15%)
     centerY: svgHeight * 0.5
   }
   
   const middlesiderZone = {
-    minX: imageWidth * 0.2,    // 20%
-    maxX: imageWidth * 0.8,    // 80%
+    minX: imageWidth * 0.0,    // 5%
+    maxX: imageWidth * 1.0,    // 95%
     centerX: imageWidth * 0.5, // 중심 (50%)
     centerY: svgHeight * 0.5
   }
   
   const outsiderZone = {
-    minX: imageWidth * 0.6,    // 60%
-    maxX: imageWidth * 1.0,    // 100%
-    centerX: imageWidth * 0.8, // 중심 (80%)
+    minX: imageWidth * 0.7,    // 70%
+    maxX: imageWidth * 1.4,    // 100%
+    centerX: imageWidth * 1.1, // 중심 (85%)
     centerY: svgHeight * 0.5
   }
 
@@ -100,8 +100,8 @@ const CircleDiagram = ({ results = [] }) => {
     const zoneWidth = targetZone.maxX - targetZone.minX
     const x = targetZone.minX + random1 * zoneWidth
     
-    // Y 좌표는 중심 주변에서 약간의 분산
-    const yOffset = (random2 - 0.5) * svgHeight * 0.3 // ±15% 범위
+    // Y 좌표는 중심 주변에서 넓은 분산
+    const yOffset = (random2 - 0.5) * svgHeight * 0.5 // ±25% 범위
     const y = targetZone.centerY + yOffset
     
     console.log(`📊 최종 위치:`, { x, y, type, zone: targetZone })

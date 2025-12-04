@@ -46,7 +46,7 @@ export const questions = [
       { label: "시그니처 메뉴부터 본다", type: "insider" },
       { label: "나는 무조건 말차라뗴! 어딜가도 그 메뉴만 찾는다", type: "outsider" },
       { label: "그날 기분에 따라 달라진다", type: "middlesider" },
-      { label: "맨날 마시던 아메리카노만 고른다", type: "insider" }
+      { label: "내가 좋아하는 음료 종류(커피, 차 등)중에 끌리는걸 마신다", type: "middlesider" }
     ]
   },
   {
@@ -76,7 +76,7 @@ export const questions = [
       { label: "바로 옆 사람에게 말을 걸며 빠르게 분위기에 녹아든다", type: "insider" },
       { label: "구석 자리에서 혼자 조용히 주변을 관찰한다", type: "outsider" },
       { label: "여러 사람들과 이야기를 나누며 돌아다닌다", type: "middlesider" },
-      { label: "한두 명과 깊게 이야기한다", type: "outsider" }
+      { label: "적당히 분위기를 보며 타이밍을 본다", type: "middlesider" }
     ]
   },
   {
