@@ -1,3 +1,5 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
 /* StartPage 스타일 */
 .start-page {
   width: 100%;
@@ -391,8 +393,6 @@
 }
 
 /* DataPage 스타일 - 사용자가 제공한 CSS */
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-
 .data-page {
   width: 100%;
   height: 100%;
@@ -516,37 +516,43 @@
   pointer-events: none; /* 클릭 이벤트는 통과 */
 }
 
-/* In-sider: 왼쪽 - 정원, 화면 밖으로 조금 잘리게 (배경 이미지 제거, 영역만 유지) */
+/* 왼쪽 In-Sider 영역: 화면 왼쪽 바깥까지 크게 확장 */
 .zone-insider {
-  left: -15%;
-  width: 75%;
-  height: 75%;
+  position: absolute;
+  top: 50%;
+  left: -28%;              /* 기존 -15% → 더 바깥으로 */
+  transform: translateY(-50%);
+  width: 110%;             /* 기존 75% → 훨씬 넓게 */
+  height: 110%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  /* 배경 이미지 제거 - 투명 */
 }
 
-/* Middle-sider: 중간 - 화면 꽉 채우게 (배경 이미지 제거, 영역만 유지) */
+/* 중앙 Middle-Sider 영역: 가로로 양 옆 원과 자연스럽게 연결되도록 확장 */
 .zone-middlesider {
+  position: absolute;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 90%;
-  height: 85%;
+  width: 125%;             /* 기존 90% → 배경에 맞춰 크게 */
+  height: 95%;             /* 기존 85% → 살짝 확대 */
   aspect-ratio: 3061 / 1635;
-  z-index: 1;
   border-radius: 50%;
-  /* 배경 이미지 제거 - 투명 */
+  z-index: 1;
 }
 
-/* Out-sider: 오른쪽 - 정원, 화면 밖으로 조금 잘리게 (배경 이미지 제거, 영역만 유지) */
+/* 오른쪽 Out-Sider 영역: 화면 오른쪽 바깥까지 크게 확장 */
 .zone-outsider {
-  right: -15%;
-  width: 75%;
-  height: 75%;
+  position: absolute;
+  top: 50%;
+  right: -28%;             /* 기존 -15% → 더 바깥으로 */
+  transform: translateY(-50%);
+  width: 110%;             /* 기존 75% → 크게 */
+  height: 110%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  /* 배경 이미지 제거 - 투명 */
 }
+
 
 /* 점 (User Dot) */
 .user-dot {
